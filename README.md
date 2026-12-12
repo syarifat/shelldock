@@ -16,6 +16,10 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green">
 </p>
 
+<p align="center">
+  <img src="docs/screenshots/monitor.png" alt="ShellDock monitor dashboard" width="860">
+</p>
+
 
 ShellDock is a small, fully native app that sits on top of the tools macOS already ships: `ssh`, `sftp`, `ssh-keygen` and your own `~/.ssh` folder. No accounts, no cloud sync, no proprietary vault. Your config stays a plain text file you can still edit by hand.
 
@@ -36,12 +40,16 @@ ShellDock is a small, fully native app that sits on top of the tools macOS alrea
 - A timestamped backup (`config.bak-YYYYMMDD-HHMMSS`) is written before every save; the file stays `600`.
 - Hosts in `known_hosts` that have no alias yet are listed with a one-click **Make alias**.
 
+<p align="center"><img src="docs/screenshots/servers.png" alt="Server list" width="760"></p>
+
 ### ⌨️ Terminal + 📁 SFTP, one connection
 Open any host as **SSH only**, **SFTP only**, or **both**, each with a single icon.
 
 - A real terminal (pty) running `/usr/bin/ssh`, so passphrases, passwords and host-key prompts work as they do in Terminal.app.
 - An SFTP browser: navigate, upload (button or drag & drop from Finder), download, new folder, rename, delete.
 - The terminal becomes an SSH **ControlMaster**, so SFTP and the monitor reuse that connection: you log in once.
+
+<p align="center"><img src="docs/screenshots/remote.png" alt="Terminal and SFTP in one window" width="760"></p>
 
 ### 📊 Live monitor
 - One card per server: online / offline, round-trip time, cores, RAM, disk, uptime.
@@ -51,6 +59,8 @@ Open any host as **SSH only**, **SFTP only**, or **both**, each with a single ic
 
 ### 📜 authorized_keys scripts
 Pick a public key and a user, and ShellDock writes a paste-ready POSIX `sh` script that adds the key to `~/.ssh/authorized_keys` on a server: it creates `~/.ssh` with mode 700 and the file with mode 600, and never adds a duplicate. It also writes the matching **revoke** script, which backs up the file first. ShellDock never runs anything on your servers by itself; you paste the script.
+
+<p align="center"><img src="docs/screenshots/keys.png" alt="Key list" width="760"></p>
 
 ## 🚀 Install
 
