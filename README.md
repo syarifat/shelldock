@@ -64,6 +64,18 @@ Pick a public key and a user, and ShellDock writes a paste-ready POSIX `sh` scri
 
 ## 🚀 Install
 
+### Download
+
+1. Grab **`ShellDock.zip`** from the [latest release](https://github.com/syarifat/shelldock/releases/latest). It's a universal build for Apple Silicon and Intel, macOS 14+.
+2. Unzip it and drag **ShellDock.app** into **Applications**.
+3. The app is not notarized by Apple, so the first launch is blocked. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. Or run this once in Terminal:
+
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/ShellDock.app
+   ```
+
+### Build from source
+
 Requires macOS 14+ and Xcode 15+ (or the Swift toolchain).
 
 ```bash
@@ -72,7 +84,7 @@ cd shelldock
 ./build-app.sh        # builds a release, signs it ad-hoc, installs /Applications/ShellDock.app
 ```
 
-The first build takes a few minutes (it compiles SwiftTerm). Because the app is signed ad-hoc rather than with an Apple developer ID, on first launch you need to **right-click → Open → Open**.
+The first build takes a few minutes (it compiles SwiftTerm). Add `UNIVERSAL=1` in front to build for both Apple Silicon and Intel.
 
 Run it without installing:
 

@@ -1,13 +1,23 @@
 #!/bin/sh
 # Builds ShellDock.app (release, ad-hoc signed) and installs it into /Applications.
+# UNIVERSAL=1 ./build-app.sh builds for both Apple Silicon and Intel (used for GitHub releases).
 set -eu
 cd "$(dirname "$0")"
-swift build -c release
+if [ "${UNIVERSAL:-}" = 1 ]; then
+  # Per-arch builds + lipo: SwiftTerm's build plugin breaks `--arch a --arch b`.
+  swift build -c release --triple arm64-apple-macosx14.0
+  swift build -c release --triple x86_64-apple-macosx14.0
+  BIN=.build/ShellDock-universal
+  lipo -create -output "$BIN" .build/arm64-apple-macosx/release/ShellDock .build/x86_64-apple-macosx/release/ShellDock
+else
+  swift build -c release
+  BIN=.build/release/ShellDock
+fi
 APP="build/ShellDock.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
-cp .build/release/ShellDock "$APP/Contents/MacOS/ShellDock"
+cp "$BIN" "$APP/Contents/MacOS/ShellDock"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
